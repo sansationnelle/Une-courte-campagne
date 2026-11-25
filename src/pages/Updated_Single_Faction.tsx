@@ -1,10 +1,10 @@
 import { useParams } from "react-router-dom"
-import { reel_Factions } from "../data/Factions"
+import { Mimic_page, reel_Factions } from "../data/Factions"
 import type { Faction, True_Faction } from "../types/Personages"
-import { Skelet_page, Goblin_page, Slime_page, type Page_faction } from "../types/page_intro"
+import { Skelet_page, Goblin_page, Slime_page} from "../data/Factions"
+import { type Page_faction } from "../types/page_intro"
 import { colorChange, Current_color } from "../components/utilis/Current_text_color"
 import { Get_border_color } from "../components/utilis/light-dark_mode"
-import backg from "../img/board_blue.png"
 import { Single_faction_stats } from "../components/Faction_Card"
 
 function get_page_fact(fact:Faction):Page_faction {
@@ -16,6 +16,9 @@ function get_page_fact(fact:Faction):Page_faction {
     }
     if (fact == "Slime"){
         return Slime_page
+    }
+    if (fact == "Mimic"){
+        return Mimic_page
     }
     return Skelet_page
 }
@@ -60,6 +63,7 @@ const Illustration_Faction = () => {
         </div>
         {/* Page de stats */}
         <Single_faction_stats fact={Page_fact}></Single_faction_stats>
+        <footer className="h-10"></footer>
     </div>
     )
 }

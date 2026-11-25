@@ -25,6 +25,8 @@ puis ouvrez ```http://localhost:5173```
     [35%] randr lA pag + bo (animation bg, bg art, implémenté le dark mode, et light mode correctement)
     [] page des règles
     [] page d'accueil
+    -- optionnel
+    [] Barre de recherche
 
 
 

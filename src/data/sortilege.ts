@@ -1,4 +1,4 @@
-import type { Sorts } from "../types/sorts";
+import type { Capacite, Sorts } from "../types/sorts";
 // Skelet
 import def_roy from "../img/Sorts/Skelet/defence_royale.png"
 import gros_os from "../img/Sorts/Skelet/Gros_os.png"
@@ -227,3 +227,61 @@ export const Slime_magie:Sorts[] = [
         img: Placeholder3
     },
 ]
+
+export const All_Capacite: Record<string, Capacite> = {
+    "PlaceHolder": {
+         id: 0,
+        nom: "PlaceHolder",
+        desc: "Erreur: Ce sort n'existe pas"
+    },
+    "Héritage" : {
+        id: 1,
+        nom: "Héritage",
+        desc: "Lorsque PV = 0 devient armure du roi déchu"
+    },
+    "OS-Tilité": {
+        id: 2,
+        nom: "OS-Tilité",
+        desc: "Par tas d'os <= 2 cases\nLe Boss gagne 1 de déplacement et 1 de defense"
+    },
+    "OS-Kour": {
+        id: 3,
+        nom: "OS-Kour",
+        desc: "a la fin du tour:\nLe Boss peut se déplacer de 3"
+    },
+    "OS-Pour Tous": {
+        id: 4,
+        nom: "OS-Pour Tous",
+        desc: "Si plusieurs Sk'ark peuvent attaquer la même cible:\nIls peuvent faire un jet d'attaque commun."
+    },
+    "BOB-OS": {
+        id: 5,
+        nom: "BOB-OS",
+        desc: "Il peut lancer 1 sort pour 2PA le sort est lancer par l'un des 2 sk'adabra\n\nMini Boule de feu\nInflige 1 d'attaque à une unité enemie en zone de 1.\nMini Chaine éclair\ninflige 1 d'att à une unité ennemie\npuis 1 d'att 2 case plus loin\npuis 1 d'att 2 case plus loin\nPS: ne peut pas attaquer 2 fois la même cible"
+    },
+    "Fan de Roche": {
+        id: 6,
+        nom: "Fan de Roche",
+        desc: "Par pile de roche <= 2 cases:\n+1 d'attaque\nPar Grosse pile de roche <= 4 cases\n+1 de defense"
+    },
+    "Pierre qui Roule": {
+        id: 7,
+        nom: "Pierre qui Roule",
+        desc: "Lorsqu'il attaque: se déplace jusqu'à la case ennemie\nPar cases parcourue: +1 d'attaque jusqu'à la fin du tour puis devient confus."
+    },
+    "Recule de Roche": {
+        id: 8,
+        nom: "Recule de Roche",
+        desc: "Lorsqu'il est attaqué se propulse"
+    },
+    "Martir de Roche": {
+        id: 9,
+        nom: "Martir de Roche",
+        desc: "Lorsqu'il meurt devient une Grosse Pile de Roche"
+    },
+    "Minage": {
+        id: 10,
+        nom: "Minage",
+        desc: "Au lieu de se déplacer il peut:\n- Miner une roche pour son escouade\n- Poser une Pile de Roche à 2 cases pour 3 roches\n- Soit si unité <= 2 cases d'une Pille de Roche, il peut se désinvoquer\nGablin pourra de nouveau l'invoquer"
+    },
+}

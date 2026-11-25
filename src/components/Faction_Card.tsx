@@ -95,11 +95,9 @@ export const Single_faction_stats = ({fact}: {fact: Page_faction}) => {
             {team.map((persos) => (
                 <div style={{backgroundImage: `url(${fact.livre_bg})`, backgroundColor: colorChange(Cur_fact.color), borderColor: Get_border_color()}} className="border-2 whitespace-pre-line text-center h-dvh">
                     <div className="mb-7"/>
-                            <div style={{ backgroundImage: `url(${persos.images})`, backgroundSize: '250px 240px'}} className="min-h-screen bg-no-repeat bg-right">
+                        <div style={{ backgroundImage: `url(${persos.images})`, backgroundSize: '200px 190px'}} className="h-screen bg-no-repeat bg-[95%_27%]">
                         {/* texte*/}
-                        <div style={{color:colorChange("#EDB657", {mode: "light", value:0})}} className="text-top">
                             <Single_Perso_Card gamer={persos}/>
-                        </div>
                     </div>
                 </div>
         ))}

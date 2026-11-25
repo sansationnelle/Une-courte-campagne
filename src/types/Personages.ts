@@ -1,5 +1,6 @@
 import skelet from "../img/Faction cards/Skelet_card.png"
 import slime from "../img/Faction cards/slime_card.png"
+import type { Capacite } from "./sorts"
 
 export type Faction = "Goblin" | "Slime" | "Humain" | "Skelet" | "Mimic"
 
@@ -51,7 +52,7 @@ export type Perso = {
     categorie: "Boss" | "Troupe"
     faction: Faction
     images: string
-    passif: string
+    passif: Capacite[]
     histoire: string
     stats: Stats
 }

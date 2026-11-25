@@ -3,3 +3,9 @@ export type Sorts = {
     nom: string
     img: string
 }
+
+export type Capacite = {
+    id: number
+    nom: string
+    desc: string
+}
