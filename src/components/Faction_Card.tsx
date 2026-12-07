@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { Skelet_magie } from "../data/sortilege";
 import type { Sorts } from "../types/sorts";
 import { All_CHaracters } from "../data/Perso";
-import { Single_Perso_Card } from "./PersoCard";
+import { Capicite_show, Single_Perso_Card } from "./PersoCard";
 import type { Page_faction } from "../types/page_intro";
 import { colorChange } from "./utilis/Current_text_color";
 
@@ -95,12 +95,33 @@ export const Single_faction_stats = ({fact}: {fact: Page_faction}) => {
             {team.map((persos) => (
                 <div style={{backgroundImage: `url(${fact.livre_bg})`, backgroundColor: colorChange(Cur_fact.color), borderColor: Get_border_color()}} className="border-2 whitespace-pre-line text-center h-dvh">
                     <div className="mb-7"/>
-                        <div style={{ backgroundImage: `url(${persos.images})`, backgroundSize: '200px 190px'}} className="h-screen bg-no-repeat bg-[95%_27%]">
+                        <div style={{ backgroundImage: `url(${persos.images})`, backgroundSize: '200px 200px'}} className="h-screen bg-no-repeat bg-[95%_27%]">
                         {/* texte*/}
                             <Single_Perso_Card gamer={persos}/>
                     </div>
                 </div>
         ))}
         </>
+    )
+}
+
+export const Single_faction_Sorts = ({fact}: {fact: True_Faction}) => {
+    if (fact.sorts.length == 0) return
+    return (
+        <div style={{color:colorChange("#EDB657", {mode: "light", value:0}),backgroundImage: `url(${fact.page.livre_bg})`, backgroundColor: colorChange(fact.color), borderColor: Get_border_color()}} className="border-2 whitespace-pre-line text-center min-h-dvh py-2">
+            <div className="mb-3"></div>
+            <h1 className="text-5xl mb-3">Sorts</h1>
+            <div className="h-dvh">
+                <div className="px-2 h-full grid grid-cols-4 gap-4 justify-center">
+                {fact.sorts.map((sort)=> (
+                    <div style={{backgroundColor: `${colorChange(fact.color, {mode:"light", value: 7})}77`}} className="border-2 min-h-auto px-2 py-5 hover:scale-130">
+                        <h1 className="text-center text-2xl">{sort.nom}</h1>
+                        <div className="mx-auto border-b mb-2 w-1/2"/>
+                        <p className="text-[12px]">{sort.desc}</p>
+                    </div> ))
+                }
+            </div>
+            </div>
+        </div>
     )
 }

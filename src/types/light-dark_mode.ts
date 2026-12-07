@@ -6,10 +6,10 @@ export interface mode_color {
 }
 
 export const Dark_mode:mode_color = {
-    text: "#EDB657",
-    bg_color: "#162E26",
+    text: "#ECB256",
+    bg_color: "#17135E",
     border_color: "#B1752A",
-    header_color: "#645531"
+    header_color: "#8D602E"
 }
 
 export const Light_mode:mode_color = {

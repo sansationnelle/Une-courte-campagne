@@ -1,34 +1,21 @@
 import { useParams } from "react-router-dom"
-import { Mimic_page, reel_Factions } from "../data/Factions"
+import { Mimic_page, PlaceHolder_page, reel_Factions } from "../data/Factions"
 import type { Faction, True_Faction } from "../types/Personages"
 import { Skelet_page, Goblin_page, Slime_page} from "../data/Factions"
 import { type Page_faction } from "../types/page_intro"
 import { colorChange, Current_color } from "../components/utilis/Current_text_color"
 import { Get_border_color } from "../components/utilis/light-dark_mode"
-import { Single_faction_stats } from "../components/Faction_Card"
-
-function get_page_fact(fact:Faction):Page_faction {
-    if (fact == "Skelet"){
-        return Skelet_page
-    }
-    if (fact == "Goblin"){
-        return Goblin_page
-    }
-    if (fact == "Slime"){
-        return Slime_page
-    }
-    if (fact == "Mimic"){
-        return Mimic_page
-    }
-    return Skelet_page
-}
+import { Single_faction_Sorts, Single_faction_stats } from "../components/Faction_Card"
 
 const Illustration_Faction = () => {
     const {id} = useParams()
     if (!id) return (<div><h1 className="text-4xl font-bold tracking-tight text-red-900">ERREUR 400, Pas d'id inséré</h1></div>)
-    if (!reel_Factions[id as Faction]) return (<div><h1 className="text-4xl font-bold tracking-tight text-red-900">ERREUR 404, Id invalide</h1></div>)
+    if (!reel_Factions[id as Faction]) return (<div><h1 className="text-4xl font-bold tracking-tight text-red-900 ">ERREUR 404, Id invalide</h1></div>)
     const Cur_fact:True_Faction = reel_Factions[id as Faction]
-    const Page_fact:Page_faction = get_page_fact(Cur_fact.nom)
+    const Page_fact:Page_faction = Cur_fact.page
+    if (Page_fact.id == 0){
+        return (<div className="text-red-900 text-4xl text-center justify-center">Erreur 401: Le rôle existe mais il n'est pas encore dans la base de données, veuillez réessayer plus tard</div>)
+    }
     console.log(Cur_fact.nom)
     return (
     <div className="px-64">
@@ -45,7 +32,7 @@ const Illustration_Faction = () => {
                 <div className="flex flex-col items-center">
                     <div className="inline-block">
                         <h3 style={{color: colorChange(Cur_fact.color, {mode: "light", value: 60})}} className="text-3xl text-center mb">- {Page_fact.phrase_intro}</h3>
-                        <h3 style={{color: colorChange(Cur_fact.color, {mode: "light", value: 40})}} className="text-xl text-right">- un skelet</h3>
+                        <h3 style={{color: colorChange(Cur_fact.color, {mode: "light", value: 40})}} className="text-xl text-right">- un {Cur_fact.nom}</h3>
                     </div>
                 </div>
             </div>
@@ -63,6 +50,7 @@ const Illustration_Faction = () => {
         </div>
         {/* Page de stats */}
         <Single_faction_stats fact={Page_fact}></Single_faction_stats>
+        <Single_faction_Sorts fact={Cur_fact}/>
         <footer className="h-10"></footer>
     </div>
     )

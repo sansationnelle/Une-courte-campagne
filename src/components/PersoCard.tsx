@@ -13,7 +13,7 @@ type Single = {
     gamer: Perso
 }
 
-export const Capicite_show = ({passif}: {passif: Capacite[]}) => {
+export const Capicite_show = ({passif, colour}: {passif: Capacite[], colour: string}) => {
     // si il n'y a pas de capacité
     if (passif.length == 0) return
     // si il la capacité n'existe pas dans la liste des capacité
@@ -21,7 +21,7 @@ export const Capicite_show = ({passif}: {passif: Capacite[]}) => {
     return(
         <div className="px-2 h-full flex flex-row gap-2 justify-center">
             {passif.map((pass)=> (
-                <div style={{backgroundColor: `${colorChange(Get_text_color(), {mode:"light", value: 80})}90`}} className="border-2 w-1/3 min-h-full overflow-hidden px-2">
+                <div style={{backgroundColor: `${colorChange(colour, {mode:"light", value: 7})}77`}} className="border-2 w-1/3 min-h-full overflow-hidden px-2">
                     <h1 className="text-center text-3xl">{pass.nom}</h1>
                     <div className="mx-auto border-b mb-2 w-1/2"/>
                     <p className="text-[12px]">{pass.desc}</p>
@@ -33,11 +33,15 @@ export const Capicite_show = ({passif}: {passif: Capacite[]}) => {
 
 export const Single_Perso_Card = ({gamer}: Single) => {
     /* Montre toutes les infos d'un seul personage*/
-    return (
+    let colorr = reel_Factions[gamer.faction].color
+    if (gamer.faction == "Mimic"){
+        colorr = "#CDA932"
+    }
+    return ( 
     <div style={{color: colorChange(Get_text_color())}} className="whitespace-pre-line flex flex-col h-full">
-        <h1 className="text-7xl mb-3">{gamer.nom}</h1><br/>
+        <h1 className="text-6xl mb-3">{gamer.nom}</h1><br/>
         <div className="text-left text-2xl ml-5">
-            <p className="text-center text-3xl mb-5"> - Faction:<span style={{color: colorChange(reel_Factions[gamer.faction].color, {mode: "light", value: 70})}}> {gamer.faction}</span> type: {gamer.categorie}</p>
+            <p className="text-center text-3xl mb-5"> - Faction:<span style={{color: colorChange(colorr, {mode: "light", value: 50})}}> {gamer.faction}</span> type: {gamer.categorie}</p>
             <p className="mb-2">- PV: {gamer.stats.hp}</p>
             <p className="mb-2">- ATT: {gamer.stats.att}</p>
             <p className="mb-2">- DEF: {gamer.stats.def}</p>
@@ -46,8 +50,8 @@ export const Single_Perso_Card = ({gamer}: Single) => {
             <p className="mb-2">- Taille: {gamer.stats.taille}m</p>
         {/*Lore: {gamer.histoire}*/}
         </div>
-        <div className="h-dvh">
-            <Capicite_show passif={gamer.passif}/>
+        <div style={{color: colorChange(colorr, {mode: "light", value:45})}} className="h-dvh">
+            <Capicite_show passif={gamer.passif} colour={reel_Factions[gamer.faction].color}/>
         </div>
         <footer className="h-1/6"></footer>
         {/*Sorts*/}
@@ -55,6 +59,7 @@ export const Single_Perso_Card = ({gamer}: Single) => {
     );
 }
 
+/** @deprecated */
 export const Solo_card = ({chara}: {chara: Perso}) => {
     return (
         <div>

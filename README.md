@@ -19,12 +19,13 @@ puis ouvrez ```http://localhost:5173```
 ```
 
 # à Faire
-    [] mettre toutes les cartes (maquant: humain, mimic) (plus tard)
-    [en cours 45%] Plus de précision sur la page d'une faction (mécanique de factions, (peut être un indice sur les stats))
+    [mimic en cours] mettre toutes les cartes (maquant: humain, mimic) (plus tard)
+    [en cours 80%] Plus de précision sur la page d'une faction (mécanique de factions, (peut être un indice sur les stats))
     [] Un lexique à gauche de la page (pour les icones sur les cartes)
-    [35%] randr lA pag + bo (animation bg, bg art, implémenté le dark mode, et light mode correctement)
+    [40%] randr lA pag + bo (animation bg, bg art, implémenté le dark mode, et light mode correctement)
     [] page des règles
     [] page d'accueil
+    [] page de crédits
     -- optionnel
     [] Barre de recherche
 

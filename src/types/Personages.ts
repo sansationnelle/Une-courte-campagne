@@ -1,6 +1,7 @@
 import skelet from "../img/Faction cards/Skelet_card.png"
 import slime from "../img/Faction cards/slime_card.png"
-import type { Capacite } from "./sorts"
+import type { Page_faction } from "./page_intro"
+import type { Capacite, Sorts } from "./sorts"
 
 export type Faction = "Goblin" | "Slime" | "Humain" | "Skelet" | "Mimic"
 
@@ -11,6 +12,8 @@ export type True_Faction = {
     card: string
     icon: string
     img_mecanique: string
+    sorts: Sorts[]
+    page: Page_faction
 }
 
 export interface inter_fact {
@@ -26,7 +29,7 @@ export const Faction_Color:inter_fact = {
     Slime: "#115511",
     Humain: "#666666",
     Skelet: "#001446",
-    Mimic: "#888822"
+    Mimic: "#FBB953"
 }
 /** @deprecated */
 export const Faction_card: inter_fact = {
@@ -53,6 +56,5 @@ export type Perso = {
     faction: Faction
     images: string
     passif: Capacite[]
-    histoire: string
     stats: Stats
 }

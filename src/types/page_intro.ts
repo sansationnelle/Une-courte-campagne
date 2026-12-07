@@ -1,4 +1,4 @@
-import type { Faction } from "./Personages"
+import type { Faction, True_Faction } from "./Personages"
 
 export interface Page_faction {
     id: Number

@@ -1,6 +1,7 @@
 export type Sorts = {
     id: number
     nom: string
+    desc: string
     img: string
 }
 
